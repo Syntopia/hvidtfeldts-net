@@ -1,0 +1,823 @@
+{
+  "saved": "2026-12-21T12:55:58.395Z",
+  "fragmentarium": [
+    {
+      "id": "22247621924",
+      "title": "Untitled",
+      "year": 2015,
+      "aspect": 1.693,
+      "page": "https://www.flickr.com/photos/syntopia/22247621924/",
+      "large": "https://live.staticflickr.com/5816/22247621924_f3fb798c9f_b.jpg"
+    },
+    {
+      "id": "22682048210",
+      "title": "Structure",
+      "year": 2015,
+      "aspect": 1.306,
+      "page": "https://www.flickr.com/photos/syntopia/22682048210/",
+      "large": "https://live.staticflickr.com/753/22682048210_17d1606d37_b.jpg"
+    },
+    {
+      "id": "18292134716",
+      "title": "Structure",
+      "year": 2015,
+      "aspect": 1.354,
+      "page": "https://www.flickr.com/photos/syntopia/18292134716/",
+      "large": "https://live.staticflickr.com/7737/18292134716_05ae696576_b.jpg"
+    },
+    {
+      "id": "18320023131",
+      "title": "Structure",
+      "year": 2015,
+      "aspect": 1.588,
+      "page": "https://www.flickr.com/photos/syntopia/18320023131/",
+      "large": "https://live.staticflickr.com/322/18320023131_2cd4a0eb4b_b.jpg"
+    },
+    {
+      "id": "18292131786",
+      "title": "Structure",
+      "year": 2015,
+      "aspect": 1.354,
+      "page": "https://www.flickr.com/photos/syntopia/18292131786/",
+      "large": "https://live.staticflickr.com/325/18292131786_4cde339661_b.jpg"
+    },
+    {
+      "id": "18130820620",
+      "title": "Structure",
+      "year": 2015,
+      "aspect": 1.253,
+      "page": "https://www.flickr.com/photos/syntopia/18130820620/",
+      "large": "https://live.staticflickr.com/8778/18130820620_6f9d05127a_b.jpg"
+    },
+    {
+      "id": "16198031882",
+      "title": "4D Thing",
+      "year": 2015,
+      "aspect": 2.095,
+      "page": "https://www.flickr.com/photos/syntopia/16198031882/",
+      "large": "https://live.staticflickr.com/7567/16198031882_44ff327908_b.jpg"
+    },
+    {
+      "id": "16012766119",
+      "title": "Path Traced Mandelbulb",
+      "year": 2015,
+      "aspect": 1.275,
+      "page": "https://www.flickr.com/photos/syntopia/16012766119/",
+      "large": "https://live.staticflickr.com/7502/16012766119_eef33b41ba_b.jpg"
+    },
+    {
+      "id": "8085579549",
+      "title": "Stereographically project complex Julias",
+      "year": 2012,
+      "aspect": 1.71,
+      "page": "https://www.flickr.com/photos/syntopia/8085579549/",
+      "large": "https://live.staticflickr.com/8050/8085579549_667a0d6de5_b.jpg"
+    },
+    {
+      "id": "7424341766",
+      "title": "The Map and the Territory",
+      "year": 2012,
+      "aspect": 1.343,
+      "page": "https://www.flickr.com/photos/syntopia/7424341766/",
+      "large": "https://live.staticflickr.com/8009/7424341766_2a487d45e7_b.jpg"
+    },
+    {
+      "id": "7270002792",
+      "title": "4D Explorations",
+      "year": 2012,
+      "aspect": 1.628,
+      "page": "https://www.flickr.com/photos/syntopia/7270002792/",
+      "large": "https://live.staticflickr.com/8141/7270002792_494fefb141_b.jpg"
+    },
+    {
+      "id": "7269999828",
+      "title": "4D Explorations",
+      "year": 2012,
+      "aspect": 1.978,
+      "page": "https://www.flickr.com/photos/syntopia/7269999828/",
+      "large": "https://live.staticflickr.com/7226/7269999828_fd9cab3f96_b.jpg"
+    },
+    {
+      "id": "7000310799",
+      "title": "Spherical Worlds",
+      "year": 2012,
+      "aspect": 1.334,
+      "page": "https://www.flickr.com/photos/syntopia/7000310799/",
+      "large": "https://live.staticflickr.com/6213/7000310799_16d3d8f255_b.jpg"
+    },
+    {
+      "id": "6811005496",
+      "title": "Striped Average Coloring",
+      "year": 2012,
+      "aspect": 1.182,
+      "page": "https://www.flickr.com/photos/syntopia/6811005496/",
+      "large": "https://live.staticflickr.com/7062/6811005496_868c532d23_b.jpg"
+    },
+    {
+      "id": "6893221551",
+      "title": "Chronology",
+      "year": 2012,
+      "aspect": 1.167,
+      "page": "https://www.flickr.com/photos/syntopia/6893221551/",
+      "large": "https://live.staticflickr.com/7188/6893221551_c01418284f_b.jpg"
+    },
+    {
+      "id": "6893217535",
+      "title": "Geometric Orbit Traps",
+      "year": 2012,
+      "aspect": 0.981,
+      "page": "https://www.flickr.com/photos/syntopia/6893217535/",
+      "large": "https://live.staticflickr.com/7046/6893217535_e2804851c8_b.jpg"
+    },
+    {
+      "id": "6791720035",
+      "title": "Knots and Polyhedra",
+      "year": 2012,
+      "aspect": 1.109,
+      "page": "https://www.flickr.com/photos/syntopia/6791720035/",
+      "large": "https://live.staticflickr.com/7155/6791720035_ea54b15d9b_b.jpg"
+    },
+    {
+      "id": "6791714951",
+      "title": "Knots and Polyhedra",
+      "year": 2012,
+      "aspect": 1.102,
+      "page": "https://www.flickr.com/photos/syntopia/6791714951/",
+      "large": "https://live.staticflickr.com/7147/6791714951_ab4983eb1e_b.jpg"
+    },
+    {
+      "id": "6721740485",
+      "title": "Abjects/Objects",
+      "year": 2012,
+      "aspect": 1.16,
+      "page": "https://www.flickr.com/photos/syntopia/6721740485/",
+      "large": "https://live.staticflickr.com/7016/6721740485_03e23b1145_b.jpg"
+    },
+    {
+      "id": "6721739925",
+      "title": "Abjects/Objects",
+      "year": 2012,
+      "aspect": 1.162,
+      "page": "https://www.flickr.com/photos/syntopia/6721739925/",
+      "large": "https://live.staticflickr.com/7007/6721739925_c7b1db459e_b.jpg"
+    },
+    {
+      "id": "6637074633",
+      "title": "Pseudo-Kleinian Blue",
+      "year": 2012,
+      "aspect": 1.16,
+      "page": "https://www.flickr.com/photos/syntopia/6637074633/",
+      "large": "https://live.staticflickr.com/7016/6637074633_4d9e7be737_b.jpg"
+    },
+    {
+      "id": "6555582263",
+      "title": "Mandelbulb Variations",
+      "year": 2011,
+      "aspect": 1.19,
+      "page": "https://www.flickr.com/photos/syntopia/6555582263/",
+      "large": "https://live.staticflickr.com/7165/6555582263_1ba68a26d0_b.jpg"
+    },
+    {
+      "id": "6555577581",
+      "title": "Mandelbulb Variations",
+      "year": 2011,
+      "aspect": 1.19,
+      "page": "https://www.flickr.com/photos/syntopia/6555577581/",
+      "large": "https://live.staticflickr.com/7031/6555577581_f02de23ce0_b.jpg"
+    },
+    {
+      "id": "6555566295",
+      "title": "Mandelbulb Variations",
+      "year": 2011,
+      "aspect": 1.19,
+      "page": "https://www.flickr.com/photos/syntopia/6555566295/",
+      "large": "https://live.staticflickr.com/7164/6555566295_56ac22c234_b.jpg"
+    },
+    {
+      "id": "6545963495",
+      "title": "Mandelbulb (Negative Power)",
+      "year": 2011,
+      "aspect": 1.19,
+      "page": "https://www.flickr.com/photos/syntopia/6545963495/",
+      "large": "https://live.staticflickr.com/7141/6545963495_7396e3e7aa_b.jpg"
+    },
+    {
+      "id": "6107255540",
+      "title": "Spheria",
+      "year": 2011,
+      "aspect": 1.44,
+      "page": "https://www.flickr.com/photos/syntopia/6107255540/",
+      "large": "https://live.staticflickr.com/6069/6107255540_d66f470f0b_b.jpg"
+    },
+    {
+      "id": "6106713193",
+      "title": "Spheria",
+      "year": 2011,
+      "aspect": 1.43,
+      "page": "https://www.flickr.com/photos/syntopia/6106713193/",
+      "large": "https://live.staticflickr.com/6061/6106713193_6243564a8b_b.jpg"
+    },
+    {
+      "id": "6106702471",
+      "title": "Spheria",
+      "year": 2011,
+      "aspect": 1.44,
+      "page": "https://www.flickr.com/photos/syntopia/6106702471/",
+      "large": "https://live.staticflickr.com/6186/6106702471_95665cf316_b.jpg"
+    },
+    {
+      "id": "6002823973",
+      "title": "Flora #1",
+      "year": 2011,
+      "aspect": 1.6,
+      "page": "https://www.flickr.com/photos/syntopia/6002823973/",
+      "large": "https://live.staticflickr.com/6005/6002823973_ca898b6504_b.jpg"
+    },
+    {
+      "id": "5878952306",
+      "title": "Folding Space: Artifact",
+      "year": 2011,
+      "aspect": 1,
+      "page": "https://www.flickr.com/photos/syntopia/5878952306/",
+      "large": "https://live.staticflickr.com/5155/5878952306_9d16278a85_b.jpg"
+    },
+    {
+      "id": "5878381985",
+      "title": "YAM",
+      "year": 2011,
+      "aspect": 1.15,
+      "page": "https://www.flickr.com/photos/syntopia/5878381985/",
+      "large": "https://live.staticflickr.com/5278/5878381985_66e9978f27_b.jpg"
+    },
+    {
+      "id": "5759800098",
+      "title": "Artifact",
+      "year": 2011,
+      "aspect": 1.07,
+      "page": "https://www.flickr.com/photos/syntopia/5759800098/",
+      "large": "https://live.staticflickr.com/2384/5759800098_c976b43de4_b.jpg"
+    },
+    {
+      "id": "5596377554",
+      "title": "Fields",
+      "year": 2011,
+      "aspect": 1.44,
+      "page": "https://www.flickr.com/photos/syntopia/5596377554/",
+      "large": "https://live.staticflickr.com/5104/5596377554_1e6e00d3cb_b.jpg"
+    },
+    {
+      "id": "5596382834",
+      "title": "Cloth",
+      "year": 2011,
+      "aspect": 1.55,
+      "page": "https://www.flickr.com/photos/syntopia/5596382834/",
+      "large": "https://live.staticflickr.com/5183/5596382834_67d4b7c892_b.jpg"
+    },
+    {
+      "id": "5572252576",
+      "title": "Towers",
+      "year": 2011,
+      "aspect": 1.43,
+      "page": "https://www.flickr.com/photos/syntopia/5572252576/",
+      "large": "https://live.staticflickr.com/5268/5572252576_cf671961a5_b.jpg"
+    },
+    {
+      "id": "5562531274",
+      "title": "Stretched Mandelbox",
+      "year": 2011,
+      "aspect": 1.43,
+      "page": "https://www.flickr.com/photos/syntopia/5562531274/",
+      "large": "https://live.staticflickr.com/5300/5562531274_af1a04d56b_b.jpg"
+    },
+    {
+      "id": "5562533774",
+      "title": "Menger with SphereFold",
+      "year": 2011,
+      "aspect": 1.42,
+      "page": "https://www.flickr.com/photos/syntopia/5562533774/",
+      "large": "https://live.staticflickr.com/5146/5562533774_a52b299252_b.jpg"
+    },
+    {
+      "id": "5492348657",
+      "title": "Ducks",
+      "year": 2011,
+      "aspect": 1.36,
+      "page": "https://www.flickr.com/photos/syntopia/5492348657/",
+      "large": "https://live.staticflickr.com/5094/5492348657_35dac3fc46_b.jpg"
+    },
+    {
+      "id": "5458229176",
+      "title": "Tower",
+      "year": 2011,
+      "aspect": 2.03,
+      "page": "https://www.flickr.com/photos/syntopia/5458229176/",
+      "large": "https://live.staticflickr.com/5011/5458229176_9d7317188b_b.jpg"
+    },
+    {
+      "id": "5457612995",
+      "title": "Power Eight Plus C",
+      "year": 2011,
+      "aspect": 2.1,
+      "page": "https://www.flickr.com/photos/syntopia/5457612995/",
+      "large": "https://live.staticflickr.com/5051/5457612995_140d2a5917_b.jpg"
+    },
+    {
+      "id": "5414609812",
+      "title": "Mandelbrot3D#2",
+      "year": 2011,
+      "aspect": 1.18,
+      "page": "https://www.flickr.com/photos/syntopia/5414609812/",
+      "large": "https://live.staticflickr.com/5020/5414609812_29f60a5c36_b.jpg"
+    },
+    {
+      "id": "5414609120",
+      "title": "Mandelbrot3D#3",
+      "year": 2011,
+      "aspect": 1.19,
+      "page": "https://www.flickr.com/photos/syntopia/5414609120/",
+      "large": "https://live.staticflickr.com/5259/5414609120_1ae3e3538e_b.jpg"
+    },
+    {
+      "id": "5405376957",
+      "title": "In Silico Leaves",
+      "year": 2011,
+      "aspect": 1.8,
+      "page": "https://www.flickr.com/photos/syntopia/5405376957/",
+      "large": "https://live.staticflickr.com/5297/5405376957_2c05133d06_b.jpg"
+    },
+    {
+      "id": "5360922172",
+      "title": "Butterfly",
+      "year": 2011,
+      "aspect": 1.4,
+      "page": "https://www.flickr.com/photos/syntopia/5360922172/",
+      "large": "https://live.staticflickr.com/5250/5360922172_8c4d80892b_b.jpg"
+    },
+    {
+      "id": "5347220556",
+      "title": "Mandelbulb slice",
+      "year": 2011,
+      "aspect": 1.46,
+      "page": "https://www.flickr.com/photos/syntopia/5347220556/",
+      "large": "https://live.staticflickr.com/5210/5347220556_12a5a84900_b.jpg"
+    },
+    {
+      "id": "5235584113",
+      "title": "Fragmentarium",
+      "year": 2010,
+      "aspect": 1.47,
+      "page": "https://www.flickr.com/photos/syntopia/5235584113/",
+      "large": "https://live.staticflickr.com/5244/5235584113_b6dc0987ee_b.jpg"
+    },
+    {
+      "id": "4626520985",
+      "title": "Icosahedron #34278, version II",
+      "year": 2010,
+      "aspect": 1.36,
+      "page": "https://www.flickr.com/photos/syntopia/4626520985/",
+      "large": "https://live.staticflickr.com/4041/4626520985_164645f8cd_b.jpg"
+    }
+  ],
+  "structureSynth": [
+    {
+      "id": "5227261254",
+      "title": "Box Deformation",
+      "year": 2010,
+      "aspect": 1.84,
+      "page": "https://www.flickr.com/photos/syntopia/5227261254/",
+      "large": "https://live.staticflickr.com/5282/5227261254_2c0a1019be_b.jpg"
+    },
+    {
+      "id": "5227259006",
+      "title": "Sketch",
+      "year": 2010,
+      "aspect": 1.51,
+      "page": "https://www.flickr.com/photos/syntopia/5227259006/",
+      "large": "https://live.staticflickr.com/5248/5227259006_d35da253ae_b.jpg"
+    },
+    {
+      "id": "5045666868",
+      "title": "Viola Nouveau",
+      "year": 2010,
+      "aspect": 2.43,
+      "page": "https://www.flickr.com/photos/syntopia/5045666868/",
+      "large": "https://live.staticflickr.com/4126/5045666868_05447436ed_b.jpg"
+    },
+    {
+      "id": "5045044819",
+      "title": "Viola Nouveau",
+      "year": 2010,
+      "aspect": 2.41,
+      "page": "https://www.flickr.com/photos/syntopia/5045044819/",
+      "large": "https://live.staticflickr.com/4086/5045044819_bf94c57276_b.jpg"
+    },
+    {
+      "id": "4477719118",
+      "title": "Moduli Creatures",
+      "year": 2010,
+      "aspect": 1.62,
+      "page": "https://www.flickr.com/photos/syntopia/4477719118/",
+      "large": "https://live.staticflickr.com/4064/4477719118_23a9baa735_b.jpg"
+    },
+    {
+      "id": "4445800633",
+      "title": "Modulo Shrimp",
+      "year": 2010,
+      "aspect": 2.23,
+      "page": "https://www.flickr.com/photos/syntopia/4445800633/",
+      "large": "https://live.staticflickr.com/2696/4445800633_db238b264d_b.jpg"
+    },
+    {
+      "id": "4005580627",
+      "title": "Mesh Tree",
+      "year": 2009,
+      "aspect": 2.26,
+      "page": "https://www.flickr.com/photos/syntopia/4005580627/",
+      "large": "https://live.staticflickr.com/2668/4005580627_873c805342_b.jpg"
+    },
+    {
+      "id": "3910636568",
+      "title": "Derived Octopus",
+      "year": 2009,
+      "aspect": 1.45,
+      "page": "https://www.flickr.com/photos/syntopia/3910636568/",
+      "large": "https://live.staticflickr.com/2578/3910636568_a87651ed10_b.jpg"
+    },
+    {
+      "id": "3824292934",
+      "title": "Nouveau Thingy",
+      "year": 2009,
+      "aspect": 2,
+      "page": "https://www.flickr.com/photos/syntopia/3824292934/",
+      "large": "https://live.staticflickr.com/2523/3824292934_250b1556fd_b.jpg"
+    },
+    {
+      "id": "3571168238",
+      "title": "Viola Nouveau",
+      "year": 2009,
+      "aspect": 1.28,
+      "page": "https://www.flickr.com/photos/syntopia/3571168238/",
+      "large": "https://live.staticflickr.com/3641/3571168238_6869be2df3_b.jpg"
+    },
+    {
+      "id": "3573620167",
+      "title": "Nouveau Variation",
+      "year": 2009,
+      "aspect": 2.04,
+      "page": "https://www.flickr.com/photos/syntopia/3573620167/",
+      "large": "https://live.staticflickr.com/3582/3573620167_976f03c0a7_b.jpg"
+    },
+    {
+      "id": "3622560307",
+      "title": "Pure Structure",
+      "year": 2009,
+      "aspect": 1.74,
+      "page": "https://www.flickr.com/photos/syntopia/3622560307/",
+      "large": "https://live.staticflickr.com/2482/3622560307_5d0f7322f8_b.jpg"
+    },
+    {
+      "id": "3647117594",
+      "title": "Big Kite",
+      "year": 2009,
+      "aspect": 1.4,
+      "page": "https://www.flickr.com/photos/syntopia/3647117594/",
+      "large": "https://live.staticflickr.com/3610/3647117594_dcbb76d478_b.jpg"
+    },
+    {
+      "id": "3415989342",
+      "title": "Nabla System - In Silico Flower #1",
+      "year": 2009,
+      "aspect": 1.81,
+      "page": "https://www.flickr.com/photos/syntopia/3415989342/",
+      "large": "https://live.staticflickr.com/3576/3415989342_374d6e9925_b.jpg"
+    },
+    {
+      "id": "3412803474",
+      "title": "Nabla System (New Seed 57) - The Battleship Potemkin",
+      "year": 2009,
+      "aspect": 1.87,
+      "page": "https://www.flickr.com/photos/syntopia/3412803474/",
+      "large": "https://live.staticflickr.com/3395/3412803474_8012ea4d38_b.jpg"
+    },
+    {
+      "id": "3407648446",
+      "title": "Nabla System (Seed 338) - The Factory #1",
+      "year": 2009,
+      "aspect": 1.86,
+      "page": "https://www.flickr.com/photos/syntopia/3407648446/",
+      "large": "https://live.staticflickr.com/3575/3407648446_082f3b35d1_b.jpg"
+    },
+    {
+      "id": "3407647768",
+      "title": "Nabla System (Seed 138) - The Krypton Tower #2",
+      "year": 2009,
+      "aspect": 1.6,
+      "page": "https://www.flickr.com/photos/syntopia/3407647768/",
+      "large": "https://live.staticflickr.com/3595/3407647768_b0aa12103d_b.jpg"
+    },
+    {
+      "id": "3406839033",
+      "title": "Nabla System (Seed 338) - The Factory #3",
+      "year": 2009,
+      "aspect": 1.6,
+      "page": "https://www.flickr.com/photos/syntopia/3406839033/",
+      "large": "https://live.staticflickr.com/3381/3406839033_c3c81cd2cf_b.jpg"
+    },
+    {
+      "id": "3393495068",
+      "title": "Communications of the ACM Cover",
+      "year": 2009,
+      "aspect": 2.99,
+      "page": "https://www.flickr.com/photos/syntopia/3393495068/",
+      "large": "https://live.staticflickr.com/3619/3393495068_3d10610816_b.jpg"
+    },
+    {
+      "id": "3335648185",
+      "title": "The Nine Worthies",
+      "year": 2009,
+      "aspect": 1.44,
+      "page": "https://www.flickr.com/photos/syntopia/3335648185/",
+      "large": "https://live.staticflickr.com/3337/3335648185_1a3abe1c9a_b.jpg"
+    },
+    {
+      "id": "3205178060",
+      "title": "Framed",
+      "year": 2009,
+      "aspect": 1,
+      "page": "https://www.flickr.com/photos/syntopia/3205178060/",
+      "large": "https://live.staticflickr.com/3109/3205178060_73f5d2469e_b.jpg"
+    },
+    {
+      "id": "2418834603",
+      "title": "The Double Precision Nest",
+      "year": 2008,
+      "aspect": 1,
+      "page": "https://www.flickr.com/photos/syntopia/2418834603/",
+      "large": "https://live.staticflickr.com/3276/2418834603_a30eb724b7_b.jpg"
+    },
+    {
+      "id": "2419750406",
+      "title": "Squared Dome",
+      "year": 2008,
+      "aspect": 1.82,
+      "page": "https://www.flickr.com/photos/syntopia/2419750406/",
+      "large": "https://live.staticflickr.com/2090/2419750406_7e9b5a64fa_b.jpg"
+    },
+    {
+      "id": "2244330735",
+      "title": "Boxicity",
+      "year": 2007,
+      "aspect": 1.06,
+      "page": "https://www.flickr.com/photos/syntopia/2244330735/",
+      "large": "https://live.staticflickr.com/2080/2244330735_46a1e997bc_b.jpg"
+    },
+    {
+      "id": "2060113009",
+      "title": "Binary Kite (POVRay)",
+      "year": 2007,
+      "aspect": 1.06,
+      "page": "https://www.flickr.com/photos/syntopia/2060113009/",
+      "large": "https://live.staticflickr.com/2127/2060113009_80127abca2_b.jpg"
+    },
+    {
+      "id": "2060892830",
+      "title": "Binary Kite (with dedicated follower)",
+      "year": 2007,
+      "aspect": 1.34,
+      "page": "https://www.flickr.com/photos/syntopia/2060892830/",
+      "large": "https://live.staticflickr.com/2309/2060892830_eff08ffc97_b.jpg"
+    },
+    {
+      "id": "1278122565",
+      "title": "Octopod (detail)",
+      "year": 2007,
+      "aspect": 1.58,
+      "page": "https://www.flickr.com/photos/syntopia/1278122565/",
+      "large": "https://live.staticflickr.com/1339/1278122565_2fae0b06bc_b.jpg"
+    }
+  ],
+  "pick": {
+    "1278122565": {
+      "ss": 75
+    },
+    "2060113009": {
+      "ss": 73
+    },
+    "2060892830": {
+      "ss": 74
+    },
+    "2244330735": {
+      "ss": 72
+    },
+    "2418834603": {
+      "ss": 70
+    },
+    "2419750406": {
+      "ss": 71
+    },
+    "3205178060": {
+      "ss": 69
+    },
+    "3335648185": {
+      "ss": 68
+    },
+    "3393495068": {
+      "ss": 67
+    },
+    "3406839033": {
+      "ss": 66
+    },
+    "3407647768": {
+      "ss": 65
+    },
+    "3407648446": {
+      "ss": 64
+    },
+    "3412803474": {
+      "ss": 62
+    },
+    "3415989342": {
+      "ss": 61
+    },
+    "3571168238": {
+      "ss": 57
+    },
+    "3573620167": {
+      "ss": 58
+    },
+    "3622560307": {
+      "ss": 59
+    },
+    "3647117594": {
+      "ss": 60
+    },
+    "3824292934": {
+      "ss": 56
+    },
+    "3910636568": {
+      "ss": 55
+    },
+    "4005580627": {
+      "ss": 54
+    },
+    "22247621924": {
+      "ff": 1
+    },
+    "22682048210": {
+      "ff": 2
+    },
+    "18292134716": {
+      "ff": 3
+    },
+    "18320023131": {
+      "ff": 4
+    },
+    "18292131786": {
+      "ff": 5
+    },
+    "18130820620": {
+      "ff": 6
+    },
+    "16198031882": {
+      "ff": 7
+    },
+    "16012766119": {
+      "ff": 8
+    },
+    "8085579549": {
+      "ff": 9
+    },
+    "7424341766": {
+      "ff": 10
+    },
+    "7270002792": {
+      "ff": 11
+    },
+    "7269999828": {
+      "ff": 12
+    },
+    "7000310799": {
+      "ff": 13
+    },
+    "6811005496": {
+      "ff": 14
+    },
+    "6893221551": {
+      "ff": 15
+    },
+    "6893217535": {
+      "ff": 16
+    },
+    "6791720035": {
+      "ff": 17
+    },
+    "6791714951": {
+      "ff": 18
+    },
+    "6721740485": {
+      "ff": 19
+    },
+    "6721739925": {
+      "ff": 20
+    },
+    "6637074633": {
+      "ff": 21
+    },
+    "6555582263": {
+      "ff": 22
+    },
+    "6555577581": {
+      "ff": 23
+    },
+    "6555566295": {
+      "ff": 24
+    },
+    "6545963495": {
+      "ff": 25
+    },
+    "6107255540": {
+      "ff": 26
+    },
+    "6106713193": {
+      "ff": 27
+    },
+    "6106702471": {
+      "ff": 28
+    },
+    "6002823973": {
+      "ff": 29
+    },
+    "5878952306": {
+      "ff": 30
+    },
+    "5878381985": {
+      "ff": 31
+    },
+    "5759800098": {
+      "ff": 32
+    },
+    "5596377554": {
+      "ff": 33
+    },
+    "5596382834": {
+      "ff": 34
+    },
+    "5572252576": {
+      "ff": 35
+    },
+    "5562531274": {
+      "ff": 36
+    },
+    "5562533774": {
+      "ff": 37
+    },
+    "5492348657": {
+      "ff": 38
+    },
+    "5458229176": {
+      "ff": 39
+    },
+    "5457612995": {
+      "ff": 40
+    },
+    "5414609812": {
+      "ff": 41
+    },
+    "5414609120": {
+      "ff": 42
+    },
+    "5405376957": {
+      "ff": 43
+    },
+    "5360922172": {
+      "ff": 44
+    },
+    "5347220556": {
+      "ff": 45
+    },
+    "5235584113": {
+      "ff": 46
+    },
+    "5227261254": {
+      "ss": 47
+    },
+    "5227259006": {
+      "ss": 48
+    },
+    "5045666868": {
+      "ss": 49
+    },
+    "5045044819": {
+      "ss": 50
+    },
+    "4626520985": {
+      "ff": 51
+    },
+    "4477719118": {
+      "ss": 52
+    },
+    "4445800633": {
+      "ss": 53
+    }
+  }
+}
