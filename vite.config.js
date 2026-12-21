@@ -21,4 +21,5 @@ const pickerSave = {
   },
 };
 
-export default defineConfig({ plugins: [pickerSave] });
+// base './': every built path is relative, so the same build works on GitHub Pages (syntopia.github.io/hvidtfeldts-net/) and on its own domain
+export default defineConfig({ base: './', plugins: [pickerSave] });
