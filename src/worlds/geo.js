@@ -99,23 +99,6 @@ export class Structure extends SceneWorld {
   tick(dt, e) { super.tick(dt, e); if (e > .1) this.g = Math.min(1.15, this.g + dt * .30); this.u.uG.value = this.g; }
 }
 
-export class Molecules extends SceneWorld {
-  constructor(c) {
-    super(c); const N = this.N = c.small ? 300 : 600; this.dist = 31; this.spin = .06; this.T = [2.6, .66, .12]; this.temp = 2.6; this.Rs = [10.5, 8.2, 8.2]; this.x = new Float32Array(N * 3); this.v = new Float32Array(N * 3); this.f = new Float32Array(N * 3); this.nb = new Float32Array(N); this.sn = new Float32Array(N); const R = rng(8); let i = 0; for (let a = -5; a <= 5 && i < N; a++) for (let b = -5; b <= 5 && i < N; b++) for (let d = -5; d <= 5 && i < N; d++) if (Math.hypot(a, b, d) < 5.6) { this.x.set([a * 1.75, b * 1.75, d * 1.75], i * 3); this.v.set([R() - .5, R() - .5, R() - .5], i * 3); i++; } this.N = i; this.Rmax = 10.5;
-    const m = new THREE.MeshPhysicalMaterial({ roughness: .24, metalness: .35, clearcoat: 1, clearcoatRoughness: .08 }); this.mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.5, c.small ? 2 : 3), m, this.N); this.mesh.frustumCulled = false; for (let k = 0; k < this.N; k++) this.mesh.setColorAt(k, new THREE.Color(0, .1, .3)); this.scene.add(this.mesh); this.force();
-  }
-  force() {
-    const { x, f, nb, N } = this; f.fill(0); nb.fill(0); for (let i = 0; i < N; i++) { const a = i * 3, X = x[a], Y = x[a + 1], Z = x[a + 2]; for (let j = i + 1; j < N; j++) { const b = j * 3, dx = X - x[b]; if (dx > 2.5 || dx < -2.5) continue; const dy = Y - x[b + 1]; if (dy > 2.5 || dy < -2.5) continue; const dz = Z - x[b + 2], r2 = dx * dx + dy * dy + dz * dz; if (r2 > 6.25) continue; if (r2 < 2.1) { nb[i]++; nb[j]++; } const s = 1 / Math.max(r2, .7), s3 = s * s * s, F = 24 * s * s3 * (2 * s3 - 1); f[a] += F * dx; f[a + 1] += F * dy; f[a + 2] += F * dz; f[b] -= F * dx; f[b + 1] -= F * dy; f[b + 2] -= F * dz; }
-      const r = Math.hypot(X, Y, Z); if (r > this.Rmax) { const k = -18 * (r - this.Rmax) / r; f[a] += k * X; f[a + 1] += k * Y; f[a + 2] += k * Z; } }
-  }
-  click() { const a = (this.ptr.x * this.cam.aspect + .24) * 10 * this.zoom, y = this.ptr.y * 10 * this.zoom, r = new THREE.Vector3(1, 0, 0).applyQuaternion(this.cam.quaternion), u = new THREE.Vector3(0, 1, 0).applyQuaternion(this.cam.quaternion), d = new THREE.Vector3(0, 0, -1).applyQuaternion(this.cam.quaternion), p = r.multiplyScalar(a).addScaledVector(u, y); for (let i = 0; i < this.N; i++) { const q = new THREE.Vector3().fromArray(this.x, i * 3).sub(p); q.addScaledVector(d, -q.dot(d)); const l = q.length(); if (l < 3) { const k = 5 * (1 - l / 3); q.normalize(); this.v[i * 3] += (q.x + d.x) * k; this.v[i * 3 + 1] += (q.y + d.y) * k; this.v[i * 3 + 2] += (q.z + d.z) * k; } } }
-  tick(dt, e) {
-    super.tick(dt, e); const h = .0045, { x, v, f, N } = this; this.Rmax = lerp(this.Rmax, this.Rs[this.ch], 1 - Math.exp(-dt * .5)); this.temp = lerp(this.temp, this.T[this.ch], 1 - Math.exp(-dt * .55));
-    for (let s = 0; s < 3; s++) { for (let k = 0; k < N * 3; k++) { v[k] = clamp(v[k] + f[k] * h * .5, -12, 12); x[k] += v[k] * h; } this.force(); let K = 0; for (let k = 0; k < N * 3; k++) { v[k] += f[k] * h * .5; K += v[k] * v[k]; } const T = K / (3 * N), l = Math.sqrt(1 + .012 * (this.temp / Math.max(T, .01) - 1)); for (let k = 0; k < N * 3; k++) v[k] *= clamp(l, .9, 1.1); }
-    const m = new THREE.Matrix4(), c = new THREE.Color(), A = new THREE.Color(.012, .07, .26), B = new THREE.Color(.02, .40, .40), G = new THREE.Color(1, .60, .20); for (let i = 0; i < N; i++) { this.sn[i] = lerp(this.sn[i], this.nb[i], .04); m.makeTranslation(x[i * 3], x[i * 3 + 1], x[i * 3 + 2]); this.mesh.setMatrixAt(i, m); const n = this.sn[i]; c.copy(A).lerp(B, clamp(n / 8)).lerp(G, clamp((n - 9.6) / 1.8)); this.mesh.setColorAt(i, c); } this.mesh.instanceMatrix.needsUpdate = true; this.mesh.instanceColor.needsUpdate = true;
-  }
-}
-
 // Strange attractors as single tubes in a pale studio, after the look of Syntopia's 2018 WebGL tool:
 // white lacquer, soft daylight, a long shadow on the floor, the path drawing itself in.
 const SYS = ['tsucs1', 'aizawa', 'halvorsen'];
