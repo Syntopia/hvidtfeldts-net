@@ -23,3 +23,12 @@ export class Pass {
   render(r, target) { r.setRenderTarget(target || null); r.render(this.scene, cam); }
 }
 export const rt = (w, h, o = {}) => new THREE.WebGLRenderTarget(Math.max(1, w | 0), Math.max(1, h | 0), { type: THREE.HalfFloatType, depthBuffer: false, ...o });
+
+// text with [links](https://…) and blank lines between paragraphs, set into a node
+export function prose(node, text) {
+  node.replaceChildren(...text.split(/\n\s*\n/).map((t) => {
+    const s = document.createElement('span'); s.className = 'para';
+    t.split(/(\[[^\]]+\]\(https?:[^)\s]+\))/).forEach((x) => { const m = /^\[(.+)\]\((.+)\)$/.exec(x); if (!m) return s.append(x); const a = document.createElement('a'); a.href = m[2]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = m[1]; s.append(a); });
+    return s;
+  }));
+}

@@ -15,6 +15,19 @@ function badge(t) {
   const ct = new THREE.CanvasTexture(c); t.dispose(); return ct;
 }
 
+// a mention in print, on film or in a lecture: set in type, in the colours of the clearing
+async function card(it) {
+  await Promise.all(['64px Forum', '400 36px "Alegreya Sans"'].map(f => document.fonts.load(f))).catch(() => {});
+  const w = 1450, h = 1000, M = 110, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = h;
+  const bg = g.createLinearGradient(0, 0, w * .4, h); bg.addColorStop(0, '#0d2a30'); bg.addColorStop(1, '#061318'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(239,198,124,.35)'; g.lineWidth = 2; g.strokeRect(46, 46, w - 92, h - 92);
+  const wrap = (t) => { const L = ['']; for (const x of t.split(' ')) { const n = L.at(-1) ? L.at(-1) + ' ' + x : x; if (L.at(-1) && g.measureText(n).width > w - 2 * M) L.push(x); else L[L.length - 1] = n; } return L; };
+  g.textBaseline = 'alphabetic'; g.fillStyle = '#efc67c'; g.font = '62px Forum'; g.fillText(it.pub, M, 190); if (it.year) { g.textAlign = 'right'; g.fillStyle = 'rgba(226,226,208,.7)'; g.font = '400 46px "Alegreya Sans"'; g.fillText(it.year, w - M, 190); g.textAlign = 'left'; }
+  g.fillStyle = 'rgba(239,198,124,.5)'; g.fillRect(M, 236, 120, 2); g.fillStyle = '#f5e9cc'; g.font = '104px Forum'; let y = 390; for (const l of wrap(it.title)) { g.fillText(l, M, y); y += 116; }
+  g.fillStyle = 'rgba(226,226,208,.85)'; g.font = '400 50px "Alegreya Sans"'; const N = wrap(it.note); y = h - 120 - (N.length - 1) * 62; for (const l of N) { g.fillText(l, M, y); y += 62; }
+  return new THREE.CanvasTexture(c);
+}
+
 const VERT = `uniform float uBend,uW;varying vec2 vUv;
 void main(){vUv=uv;vec3 p=position;float a=p.x/${R.toFixed(2)};p.x=mix(p.x,${R.toFixed(2)}*sin(a),uBend);p.z+=uBend*${R.toFixed(2)}*(1.-cos(a));
 gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
@@ -58,14 +71,15 @@ export class Gallery {
   }
   tex(p, size, done) {
     // the site's own copies (public/gallery: '-s' for the ring, '-b' for the large view); the original host only if one is missing
+    if (p.it.card) { if (p.drawn) return done?.(); p.drawn = true; card(p.it).then(t => apply(t)); return; }
     const it = p.it, remote = size === 'b' ? it.large : it.thumb || it.large.replace(/_b\.jpg$/, `_${size}.jpg`);
     const local = `${import.meta.env.BASE_URL}gallery/${it.id}-${size === 'b' ? 'b' : 's'}.jpg`;
     const get = (url, ok, fail) => loader.load(url, ok, undefined, fail);
     get(local, (t) => apply(t), () => get(remote, (t) => apply(t), () => { p.tex = 0; done?.(); }));
-    const apply = (t) => { if (it.nft) t = badge(t); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; const old = p.u.uMap.value; p.u.uMap.value = t; p.u.uHas.value = 1; if (old && old !== t) old.dispose(); p.tex = size === 'b' ? 2 : Math.max(p.tex, 1); done?.(); };
+    function apply(t) { if (p.it.nft) t = badge(t); t.colorSpace = THREE.NoColorSpace; t.anisotropy = p.it.card ? 8 : 4; const old = p.u.uMap.value; p.u.uMap.value = t; p.u.uHas.value = 1; if (old && old !== t) old.dispose(); p.tex = size === 'b' ? 2 : Math.max(p.tex, 1); done?.(); }
   }
   focus(i) {
-    this.f = i; if (i >= 0) { this.ts = i; const p = this.p[i]; if (p.tex < 2) { p.tex = 2; this.tex(p, 'b'); } const c = this.cap; c.querySelector('.t').textContent = p.it.title || 'Untitled'; const it = p.it; c.querySelector('.y').textContent = it.nft ? `${it.year}${it.editions ? ` · ${it.editions === 1 ? 'one of one' : `edition of ${it.editions}`}` : ''}` : it.year ? `about ${it.year}` : ''; const go = c.querySelector('.go'); go.href = it.page; go.textContent = it.nft ? 'View on OBJKT' : 'Open on Flickr'; c.querySelector('.all').href = NFT_ALL; c.classList.toggle('isnft', !!it.nft); }
+    this.f = i; if (i >= 0) { this.ts = i; const p = this.p[i]; if (p.tex < 2) { p.tex = 2; this.tex(p, 'b'); } const c = this.cap; c.querySelector('.t').textContent = p.it.title || 'Untitled'; const it = p.it; c.querySelector('.y').textContent = it.nft ? `${it.year}${it.editions ? ` · ${it.editions === 1 ? 'one of one' : `edition of ${it.editions}`}` : ''}` : it.card ? [it.pub, it.year].filter(Boolean).join(' · ') : it.year ? `about ${it.year}` : ''; const go = c.querySelector('.go'); go.href = it.page; go.textContent = it.go || (it.nft ? 'View on OBJKT' : 'Open on Flickr'); c.querySelector('.all').href = NFT_ALL; c.classList.toggle('isnft', !!it.nft); }
     this.cap.classList.toggle('on', i >= 0); document.body.classList.toggle('gfocus', i >= 0);
   }
   step(d) { if (this.f >= 0) this.focus(clamp(this.f + d, 0, this.p.length - 1)); else this.ts = clamp(Math.round(this.ts) + d, 0, this.p.length - 1); }

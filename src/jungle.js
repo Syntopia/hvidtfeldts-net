@@ -53,7 +53,11 @@ function arch(o, az, e, len, droop, twist = 0) {
 const FOL_VERT = /* glsl */`
 attribute vec3 aData; attribute vec3 aInst;
 varying vec3 vW,vN;varying vec2 vUv;varying vec3 vD;varying vec3 vI;
+#ifdef DEPTH
 uniform float uTime;
+#else
+varying vec4 vH;varying float vB;${NOISE}${AIR}
+#endif
 void main(){
   vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);
   vec3 o=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;
@@ -64,11 +68,19 @@ void main(){
   w.xyz+=f*vec3(sin(uTime*3.1+w.x*5.+aData.z*17.),sin(uTime*2.7+w.z*6.+aData.z*11.),0.)*.011;
   #endif
   vW=w.xyz;vN=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);vUv=uv;vD=aData;vI=aInst;
+  #ifndef DEPTH
+  // air and broad colour change slowly: worked out per corner, not per pixel
+  {vec3 v=w.xyz-cameraPosition;float d=length(v);vH=vec4(hazeColor(v/d),1.-exp(-pow(max(d-10.,0.)*.033,1.9)*mix(1.2,.9,smoothstep(0.,14.,w.y))));}
+  vB=fbm(w.xz*.22);
+  #endif
   gl_Position=projectionMatrix*viewMatrix*w;
 }`;
 const FOL_FRAG = /* glsl */`
 varying vec3 vW,vN;varying vec2 vUv;varying vec3 vD;varying vec3 vI;
 uniform sampler2D uAtlas;uniform vec3 uTint;
+#ifndef DEPTH
+varying vec4 vH;varying float vB;
+#endif
 ${NOISE}${AIR}${LIT}
 void main(){
   vec3 N=normalize(vN);float lum,al=1.;vec3 V=normalize(cameraPosition-vW);
@@ -104,7 +116,11 @@ void main(){
   #ifndef DEPTH
   float nd=length(vW-cameraPosition);if(nd<4.2&&smoothstep(1.6,4.2,nd)<h21(gl_FragCoord.xy)*.98+.01)discard;
   #endif
-  float big=fbm(vW.xz*.22);
+  #ifdef DEPTH
+  float vB=0.;vec4 vH=vec4(0.);
+  #endif
+  if(vH.a>.985){gl_FragColor=vec4(vH.rgb,al);return;}
+  float big=vB;
   vec3 dark=vec3(.013,.050,.034),warm=vec3(.036,.094,.040),blue=vec3(.010,.060,.062);
   vec3 alb=mix(dark,warm,clamp(vI.x*.75+vD.z*.25+(big-.45)*.8,0.,1.));
   alb=mix(alb,blue,clamp(vI.y*1.2-.35,0.,.8));
@@ -113,7 +129,7 @@ void main(){
   vec3 trans=alb*vec3(.95,1.75,1.15);
   float ao=vD.y*vI.z;
   vec3 c=lit(alb,trans,N,V,vW,.44,ao);
-  gl_FragColor=vec4(haze(c,vW,cameraPosition),al);
+  gl_FragColor=vec4(mix(c,vH.rgb,vH.a),al);
 }`;
 const SOLID_VERT = /* glsl */`
 varying vec3 vW,vN;varying vec2 vUv;varying vec3 vO;varying float vR;
@@ -372,7 +388,7 @@ export class Jungle {
         c=mix(c,hazeColor(vec3(d.x,.10,d.z))*1.04,exp(-max(vP.y,0.)*.75)*.55);
         gl_FragColor=vec4(c,1.);}` });
     const g = new THREE.CylinderGeometry(38, 38, 90, 96, 1, true).translate(0, 40, 0), me = new THREE.Mesh(g, m); me.frustumCulled = false; me.renderOrder = 10; this.group.add(me);
-    const lid = new THREE.Mesh(new THREE.CircleGeometry(39, 48).rotateX(Math.PI / 2).translate(0, 84, 0), m); lid.material = m; this.group.add(lid);
+    const lid = this.lid = new THREE.Mesh(new THREE.CircleGeometry(39, 48).rotateX(-Math.PI / 2).translate(0, 84, 0), m); lid.renderOrder = 10; lid.visible = false; this.group.add(lid); // the sky straight above, only ever seen mirrored when the eye looks down into the pool
     // photographed thickets stand behind the modelled ones, each at its own depth
     const card = (tex, w, h, a, r, s, flip, dark) => {
       const W = w * s, g = new THREE.PlaneGeometry(W, h * s, 24, 1).translate(0, h * s / 2 - .12, 0), P = g.attributes.position, uv = g.attributes.uv;

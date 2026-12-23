@@ -107,6 +107,7 @@ export class Artifact {
     this.core = new THREE.Mesh(new THREE.SphereGeometry(CORE_R, 48, 32), new THREE.ShaderMaterial({ uniforms: this.coreU, vertexShader: 'varying vec3 vP,vN,vV;void main(){vP=position;vec4 m=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-m.xyz;gl_Position=projectionMatrix*m;}',
       fragmentShader: `varying vec3 vP,vN,vV;uniform float uTime,uI;${NOISE}void main(){vec3 p=normalize(vP);float n=fbm3(p*5.+vec3(0.,uTime*.16,0.)+fbm3(p*9.-uTime*.1));float f=max(dot(normalize(vN),normalize(vV)),0.);float v=pow(1.-abs(n-.47)*2.,9.);vec3 c=mix(vec3(2.4,1.35,.50),vec3(3.6,2.75,1.60),smoothstep(.3,.62,n))*(.55+f*1.1)+vec3(2.4,2.0,1.2)*v;gl_FragColor=vec4(c*uI*.95,1.);}` })); this.group.add(this.core);
     this.light = new THREE.PointLight(0xffe3c4, 0, 14, 1.6); this.group.add(this.light);
+    this.gate = new THREE.PointLight(0xffffff, 0, 16, 1.4); this.group.add(this.gate); // must follow the core's light: the shader masks only the first by the shell's slits
     // portal: the inside of a project sphere is a window onto its world
     this.portalU = { t: { value: null }, r: { value: new THREE.Vector2() }, k: { value: 0 } };
     this.portal = new THREE.Mesh(new THREE.SphereGeometry(.88, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: this.portalU, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform sampler2D t;uniform vec2 r;uniform float k;void main(){gl_FragColor=vec4(texture2D(t,gl_FragCoord.xy/r).rgb*k,1.);}' })); this.portal.visible = false; this.group.add(this.portal);
@@ -121,7 +122,7 @@ export class Artifact {
         .replace('#include <begin_vertex>', '#include <begin_vertex>\nvThin=1.;if(aRad>0.&&uPxK>0.){vec3 c=transformed-objectNormal*aRad;vec4 cw=vec4(c,1.),pw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\ncw=instanceMatrix*cw;pw=instanceMatrix*pw;\n#endif\nvec4 cv=modelViewMatrix*cw;float r=length((modelViewMatrix*pw).xyz-cv.xyz),px=max(-cv.z,0.)*uPxK*.6;if(r>0.&&r<px){transformed=c+(transformed-c)*(px/r);vThin=r/px;}}')
         .replace('#include <uv_vertex>', '#include <uv_vertex>'+(atlas ? '\n{vec2 to=vec2(mod(aTile,4.),2.-floor(aTile/4.)),sc=vec2(4.,3.);vMapUv=(vMapUv+to)/sc;vNormalMapUv=(vNormalMapUv+to)/sc;vRoughnessMapUv=(vRoughnessMapUv+to)/sc;vMetalnessMapUv=(vMetalnessMapUv+to)/sc;} // each sphere reads its own tile of the atlas' : ''))
         .replace('#include <project_vertex>', '#include <project_vertex>\nvLp=transformed;vec4 wq=vec4(transformed,1.);vGl=0.;\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;vGl=aGlow;\n#endif\nvWp=(modelMatrix*wq).xyz;');
-      const lights = THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight );if(UNROLLED_LOOP_INDEX==0)directLight.color*=cookie(vWp)*1.15+.03;').replace('getPointLightInfo( pointLight, geometryPosition, directLight );','getPointLightInfo( pointLight, geometryPosition, directLight );directLight.color*=length(vWp-uCentre)<uLeak.y*1.06?.35:.03+1.7*leak(vWp-uCentre);');
+      const lights = THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight );if(UNROLLED_LOOP_INDEX==0)directLight.color*=cookie(vWp)*1.15+.03;').replace('getPointLightInfo( pointLight, geometryPosition, directLight );','getPointLightInfo( pointLight, geometryPosition, directLight );if(UNROLLED_LOOP_INDEX==0)directLight.color*=length(vWp-uCentre)<uLeak.y*1.06?.35:.03+1.7*leak(vWp-uCentre);');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWp,vLp;varying float vGl,vThin;uniform float uWet,uSeam;uniform vec3 uCentre;${NOISE}${AIR}${LEAK}
         // water running down: meandering lanes, each with its own bead and its own hurry
         // brushed finish: hair-fine grain along one axis, fading out before it is too small to draw
@@ -166,7 +167,7 @@ export class Artifact {
       q.copy(FRAMES[i]).multiply(tmp.setFromAxisAngle(Z, turn * 1.2566371));
       p.copy(n).multiplyScalar(off); put(this.ring, i, p, q, R0 * sc); mp.compose(p, q, s.set(R0 * sc, R0 * sc, R0 * sc));
       p.copy(this.pos[i]); q.copy(FRAMES[i]).multiply(tmp.setFromAxisAngle(Z, -turn * 1.2566371 * .5)); put(this.shell, i, p, q, NODE_R); put(this.heart, i, p, q, this.hideHeart === i ? hid : NODE_R);
-      mp.compose(p, q, s.set(NODE_R, NODE_R, NODE_R)); for (let k = 0; k < 5; k++) this.front.setMatrixAt(i * 5 + k, this.hingeMat(m, k, this.open[i] * 2.15).premultiply(mp));
+      mp.compose(p, q, s.set(NODE_R, NODE_R, NODE_R)); for (let k = 0; k < 5; k++) this.front.setMatrixAt(i * 5 + k, this.hingeMat(m, k, ease((this.open[i] * 1.6 - k * .15)) * 2.15, this.open[i]).premultiply(mp));
       if (this.hideHeart === i) { this.portal.position.copy(p); this.portal.scale.setScalar(NODE_R); this.portal.quaternion.copy(q); }
       q.copy(FRAMES[i]).multiply(zy); put(this.calyx, i, p.copy(n).multiplyScalar(d - NODE_R * 1.02), q, lerp(.5, 1, go));
       // three nested tubes share whatever length the node asks for
@@ -201,9 +202,10 @@ export class Artifact {
     for (let i = 0; i < 3; i++) { const a = time * (.11 + i * .03) + i * 2 + .4, r = 2.42 * lerp(.5, 1, rg); A.set(Math.cos(a) * r, 0, Math.sin(a) * r).applyQuaternion(this.rings[i].quaternion); q.setFromAxisAngle(Y, time); put(this.rider, i, A, q, Math.max(hid, rg)); }
     for (const c of this.group.children) if (c.isInstancedMesh) { c.instanceMatrix.needsUpdate = true; c.glow.needsUpdate = true; }
   }
-  hingeMat(m, k, th) {
+  // an iris: the petals let go one after another, and the whole flower turns by one petal while they do, so it starts and ends in register
+  hingeMat(m, k, th, turn = 0) {
     const a = Artifact._a ||= [new THREE.Matrix4(), new THREE.Matrix4(), new THREE.Matrix4()]; const h = this.hinge;
-    m.makeRotationZ(k * 1.2566371); a[0].makeTranslation(h.x, h.y, h.z); a[1].makeRotationAxis(this.axis, -th); a[2].makeTranslation(-h.x, -h.y, -h.z);
+    m.makeRotationZ((k + turn) * 1.2566371); a[0].makeTranslation(h.x, h.y, h.z); a[1].makeRotationAxis(this.axis, -th); a[2].makeTranslation(-h.x, -h.y, -h.z);
     return m.multiply(a[0]).multiply(a[1]).multiply(a[2]);
   }
   worldPos(i, out) { return out.copy(this.pos[i]).applyMatrix4(this.group.matrixWorld); }

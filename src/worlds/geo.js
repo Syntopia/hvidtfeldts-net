@@ -5,6 +5,7 @@ import { NOISE, INSIDE } from '../glsl.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { trace } from './curves.js';
 import { eisen, SCRIPTS } from './eisen.js';
+import { Listing } from './listing.js';
 
 class SceneWorld extends World {
   constructor(c) { super(c); this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(36, 1, .1, 200); this.dist = 12; this.look = new THREE.Vector3();
@@ -43,6 +44,7 @@ export class Structure extends SceneWorld {
     const k = this.lights[0]; k.intensity = 7; k.position.set(-5, 10, 4); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.radius = 5; k.shadow.blurSamples = 12; k.shadow.bias = -.0005; k.shadow.normalBias = .012;
     const sc = k.shadow.camera; sc.left = sc.bottom = -6; sc.right = sc.top = 6; sc.near = 1; sc.far = 40; this.scene.add(k.target);
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ color: 0x020608, opacity: .55, depthWrite: false })); this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true; this.scene.add(this.floor);
+    this.list = new Listing(); this.sky.renderOrder = -2; this.scene.add(this.list.mesh);
     this.grow();
   }
   // the shadow pass sees the same growth as the colour pass
@@ -55,7 +57,7 @@ export class Structure extends SceneWorld {
     m.customProgramCacheKey = () => `ss${edge}${grid}`; return m;
   }
   grow() {
-    const S = SCRIPTS[this.ch], list = eisen(S.src, this.seed, S.cap), box = new THREE.Box3(), p = new THREE.Vector3(); if (!S.pal && S.up !== 'y') { const U = new THREE.Matrix4().makeRotationX(-Math.PI / 2); list.forEach(o => { o.m = new THREE.Matrix4().multiplyMatrices(U, o.m); }); } // Structure Synth scenes stand on the xy plane
+    this.list.set(SCRIPTS[this.ch].src); const S = SCRIPTS[this.ch], list = eisen(S.src, this.seed, S.cap), box = new THREE.Box3(), p = new THREE.Vector3(); if (!S.pal && S.up !== 'y') { const U = new THREE.Matrix4().makeRotationX(-Math.PI / 2); list.forEach(o => { o.m = new THREE.Matrix4().multiplyMatrices(U, o.m); }); } // Structure Synth scenes stand on the xy plane
     list.forEach(o => box.expandByPoint(p.setFromMatrixPosition(o.m))); const cen = box.getCenter(new THREE.Vector3()), rad = Math.max(.1, box.getSize(p).length() / 2); this.fit = (S.fit || 3.5) / rad; this.floor.position.y = (box.min.y - cen.y) * this.fit - .18;
     for (const me of this.meshes) { this.scene.remove(me); me.geometry.dispose(); me.material.dispose(); me.dispose(); } this.meshes = [];
     const M = new THREE.Matrix4().makeScale(this.fit, this.fit, this.fit).multiply(new THREE.Matrix4().makeTranslation(-cen.x, -cen.y, -cen.z)), t = new THREE.Matrix4(), col = new THREE.Color(), n = list.length, stops = [new THREE.Color(.012, .06, .22), new THREE.Color(.02, .34, .36), new THREE.Color(.72, .42, .14), new THREE.Color(.28, .06, .03)];
@@ -87,7 +89,7 @@ export class Structure extends SceneWorld {
       this.aoBlur = new Pass(AOBLUR, { t: { value: null }, tD: { value: null }, d: { value: new THREE.Vector2() }, IP: { value: new THREE.Matrix4() } });
       this.comp = new Pass('varying vec2 vUv;uniform sampler2D t,a;uniform float k,s;void main(){float o=texture2D(a,vUv).r;gl_FragColor=vec4(texture2D(t,vUv).rgb*mix(1.,o,s)*k,1.);}', { t: { value: null }, a: { value: null }, k: { value: 1 }, s: { value: 1 } });
     }
-    this.place(); r.setRenderTarget(this.t); r.clear(); r.render(this.scene, this.cam); sm.enabled = was[0]; sm.type = was[1];
+    this.place(); this.list.place(w, h); r.setRenderTarget(this.t); r.clear(); r.render(this.scene, this.cam); sm.enabled = was[0]; sm.type = was[1];
     const a = this.ao.u; a.tD.value = this.t.depthTexture; a.P.value.copy(this.cam.projectionMatrix); a.IP.value.copy(this.cam.projectionMatrixInverse); a.res.value.set(w, h); this.ao.render(r, this.aoA);
     const b = this.aoBlur.u; b.tD.value = this.t.depthTexture; b.IP.value.copy(this.cam.projectionMatrixInverse); b.t.value = this.aoA.texture; b.d.value.set(2 / w, 0); this.aoBlur.render(r, this.aoB); b.t.value = this.aoB.texture; b.d.value.set(0, 2 / h); this.aoBlur.render(r, this.aoA);
     const c = this.comp.u; c.t.value = this.t.texture; c.a.value = this.aoA.texture; c.k.value = .2 + .8 * this.enter; this.comp.render(r, target);
@@ -95,8 +97,7 @@ export class Structure extends SceneWorld {
   dispose() { super.dispose(); this.aoA?.dispose(); this.aoB?.dispose(); this.aoA = this.aoB = null; }
   setChapter(i) { if (i === this.ch) return; super.setChapter(i); this.tpitch = SCRIPTS[i].pitch ?? .32; this.grow(); }
   click() { this.seed++; this.grow(); }
-  get code() { return SCRIPTS[this.ch].src; }
-  tick(dt, e) { super.tick(dt, e); if (e > .1) this.g = Math.min(1.15, this.g + dt * .30); this.u.uG.value = this.g; }
+  tick(dt, e) { super.tick(dt, e); if (e > .1) this.g = Math.min(1.15, this.g + dt * .30); this.u.uG.value = this.g; this.list.tick(dt, e); }
 }
 
 // Strange attractors as single tubes in a pale studio, after the look of Syntopia's 2018 WebGL tool:
@@ -154,52 +155,3 @@ void main(){float z0=lin(vUv),c0=coc(z0);vec3 acc=texture2D(t,vUv).rgb;float W=1
     float zs=lin(uv),cs=coc(zs);if(zs>z0+.05)cs=min(cs,c0); // what is behind may not spill over what is in front of it
     float w=clamp(cs-r+1.,0.,1.);acc+=texture2D(t,uv).rgb*w;W+=w;}
   gl_FragColor=vec4(acc/W*k,1.);}`;
-
-// The Hopf fibration: the 3-sphere filled by great circles, one over every point of the ordinary sphere, with no two meeting
-// and every pair linked once. Stereographic projection brings them into space as round rings. The rings are rebuilt every frame
-// from their base points, so as the base points drift the whole structure flows through itself.
-const HOPF = [
-  // nested tori: fibres over five circles of latitude
-  { n: 120, rad: .034, base: (j, t) => { const ring = j % 5, k = Math.floor(j / 5), c = -.9 + ring * .2 + .05 * Math.sin(t * .31 + ring * 1.3), f = k / 24 * 6.2832 + t * .07 * (ring % 2 ? 1 : -1) + ring * .4; return [c, f, .5 + .5 * Math.sin(k / 24 * 6.2832 * 2 + ring * .9)]; } },
-  // a handful of fibres, each linked once through every other
-  { n: 9, rad: .085, base: (j, t) => { const c = -.8 + j / 8 * .75 + .12 * Math.sin(t * .23 + j * 2.1), f = j * 2.39996 + t * .09 + .4 * Math.sin(t * .17 + j); return [c, f, j / 8]; } },
-  // a spiral wound around the sphere: the rings sweep out one continuous twisted surface
-  { n: 150, rad: .028, base: (j, t) => { const u = j / 149, c = -.94 + u * .9, f = u * 6.2832 * 3.5 + t * .12; return [c, f, u]; } },
-];
-const PAL = [[.02, .07, .42], [.02, .38, .42], [.80, .74, .60], [1, .48, .10]];
-const pal = (u, o) => { const x = Math.min(2.999, Math.max(0, u * 3)), i = Math.floor(x), f = x - i; for (let k = 0; k < 3; k++) o[k] = PAL[i][k] + (PAL[i + 1][k] - PAL[i][k]) * f; return o; };
-export class Hopf extends SceneWorld {
-  constructor(c) {
-    super(c); this.dist = 11.5; this.spin = .05; this.lights[0].intensity = 5; this.lights[1].intensity = 1.2; this.tpitch = this.pitch = .42; this.S = c.small ? 64 : 96; this.F = c.small ? 6 : 8; this.scene.environmentIntensity = 1.1; this.useInside(c, .25);
-    this.mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .1, roughness: .32, clearcoat: .8, clearcoatRoughness: .06 });
-    this.build();
-  }
-  build() {
-    const H = HOPF[this.ch], n = H.n, S = this.S, F = this.F, g = new THREE.BufferGeometry(), idx = new Uint32Array(n * S * F * 6);
-    let q = 0; for (let j = 0; j < n; j++) for (let i = 0; i < S; i++) for (let k = 0; k < F; k++) { const o = j * S * F, a = o + i * F + k, b = o + i * F + (k + 1) % F, c = o + ((i + 1) % S) * F + k, d = o + ((i + 1) % S) * F + (k + 1) % F; idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d; }
-    for (const [name, sz] of [['position', 3], ['normal', 3], ['color', 3]]) g.setAttribute(name, new THREE.BufferAttribute(new Float32Array(n * S * F * sz), sz).setUsage(THREE.DynamicDrawUsage));
-    g.setIndex(new THREE.BufferAttribute(idx, 1));
-    if (this.mesh) { this.scene.remove(this.mesh); this.mesh.geometry.dispose(); }
-    this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.scene.add(this.mesh); this.g = 0; this.ring = new Float32Array(S * 3);
-  }
-  setChapter(i) { if (i === this.ch) return; super.setChapter(i); this.build(); }
-  tick(dt, e) {
-    super.tick(dt, e); if (e > .1) this.g = Math.min(1, this.g + dt / 6);
-    const H = HOPF[this.ch], { S, F, ring: P } = this, g = this.mesh.geometry, pos = g.attributes.position.array, nor = g.attributes.normal.array, col = g.attributes.color.array, t = this.time, C = [0, 0, 0];
-    for (let j = 0; j < H.n; j++) {
-      const [c, f, u] = H.base(j, t), s = Math.sqrt(Math.max(0, 1 - c * c)), a = s * Math.cos(f), b = s * Math.sin(f), w = 1 / Math.sqrt(2 * (1 + c));
-      // each fibre grows in turn, then all of them breathe very slightly
-      const show = Math.min(1, Math.max(0, this.g * 1.6 * H.n - j * .6 * (H.n > 20 ? 1 : 3)) / (H.n > 20 ? 6 : 1.5)), rad = H.rad * show * show * (3 - 2 * show);
-      let cx = 0, cy = 0, cz = 0;
-      for (let i = 0; i < S; i++) { const th = i / S * 6.2832, ct = Math.cos(th), st = Math.sin(th), x0 = w * (1 + c) * ct, x1 = w * (a * st - b * ct), x2 = w * (a * ct + b * st), x3 = w * (1 + c) * st, k = 1.7 / (1 - x3);
-        P[i * 3] = x1 * k; P[i * 3 + 1] = x0 * k; P[i * 3 + 2] = x2 * k; cx += P[i * 3]; cy += P[i * 3 + 1]; cz += P[i * 3 + 2]; }
-      cx /= S; cy /= S; cz /= S; pal(u, C); const lift = 1;
-      for (let i = 0; i < S; i++) { const p = i * 3, nx_ = ((i + 1) % S) * 3, pv = ((i + S - 1) % S) * 3; let tx = P[nx_] - P[pv], ty = P[nx_ + 1] - P[pv + 1], tz = P[nx_ + 2] - P[pv + 2]; const tl = Math.hypot(tx, ty, tz) || 1; tx /= tl; ty /= tl; tz /= tl;
-        let rx = P[p] - cx, ry = P[p + 1] - cy, rz = P[p + 2] - cz; const rd = rx * tx + ry * ty + rz * tz; rx -= rd * tx; ry -= rd * ty; rz -= rd * tz; const rl = Math.hypot(rx, ry, rz) || 1; rx /= rl; ry /= rl; rz /= rl;
-        const bx = ty * rz - tz * ry, by = tz * rx - tx * rz, bz = tx * ry - ty * rx, r = rad * Math.max(.6, Math.min(2.2, Math.sqrt(rl) * .7));
-        for (let k = 0; k < F; k++) { const an = k / F * 6.2832, cs = Math.cos(an), sn = Math.sin(an), ox = rx * cs + bx * sn, oy = ry * cs + by * sn, oz = rz * cs + bz * sn, v = ((j * S + i) * F + k) * 3;
-          pos[v] = P[p] + ox * r; pos[v + 1] = P[p + 1] + oy * r; pos[v + 2] = P[p + 2] + oz * r; nor[v] = ox; nor[v + 1] = oy; nor[v + 2] = oz; col[v] = C[0] * lift; col[v + 1] = C[1] * lift; col[v + 2] = C[2] * lift; } }
-    }
-    g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = g.attributes.color.needsUpdate = true;
-  }
-}

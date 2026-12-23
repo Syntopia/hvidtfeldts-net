@@ -19,6 +19,7 @@ uniform float uTime;
 uniform vec3 uSunDir;
 uniform vec3 uSunCol;
 uniform sampler2D uCookie;
+uniform vec4 uGate;uniform vec3 uGateC; // an opened project sphere: where it is, how strongly it shines, and the colour of the world inside
 float cookie(vec3 p){
   vec2 q=p.xz-uSunDir.xz/uSunDir.y*p.y;
   q+=.25*vec2(sin(uTime*.31+q.y*.2),cos(uTime*.27+q.x*.23));
@@ -30,7 +31,7 @@ vec3 hazeColor(vec3 rd){
   vec3 c=mix(vec3(.045,.195,.235),vec3(.155,.545,.655),smoothstep(-.06,.42,rd.y));
   c*=.66+.62*f*f;
   c+=vec3(.10,.20,.22)*pow(s,3.)+vec3(.34,.37,.35)*pow(s,12.);
-  return c;
+  return c*vec3(1.,1.05,1.07);
 }
 vec3 haze(vec3 col,vec3 wp,vec3 cam){
   vec3 v=wp-cam;float d=length(v);
@@ -54,6 +55,16 @@ float leakW(vec3 v,float wd){
   return o*uLeak.w*smoothstep(uLeak.y*.9,uLeak.y*1.1,r);
 }
 float leak(vec3 v){return leakW(v,1.);}
+// what the three great rings and the struts between the spheres leave of the core's light: the rings lie in the coordinate
+// planes and the struts along the shell's edges, so their shadows are thin blades standing out from the core, turning with it
+float blades(vec3 v){
+  float r=length(v);vec3 p=abs(uLeakR*v)/r;
+  float ring=min(p.x,min(p.y,p.z)),e=min(min(abs(dot(p,vec3(-.80902,.5,-.30902))),abs(dot(p,vec3(.5,-.30902,-.80902)))),abs(dot(p,vec3(-.30902,-.80902,.5))));
+  float s=1.-.85*(1.-smoothstep(.030,.060,ring))*smoothstep(.60,.70,r/uLeak.z);
+  s*=1.-.6*(1.-smoothstep(.014,.045,e))*smoothstep(.78,.95,r/uLeak.z);
+  float c=max(max(dot(p,vec3(0.,.52573,.85065)),dot(p,vec3(.52573,.85065,0.))),dot(p,vec3(.85065,0.,.52573)));
+  return s*(1.-.9*smoothstep(.980,.990,c)*smoothstep(uLeak.z*.9,uLeak.z*1.05,r));
+}
 `;
 
 export const LIT = /* glsl */`
@@ -83,7 +94,7 @@ vec3 lit(vec3 alb,vec3 trans,vec3 N,vec3 V,vec3 p,float rough,float ao){
   float open=.5+.5*dot(N,toC);
   vec3 sky=mix(vec3(.008,.024,.030),vec3(.20,.42,.50),open*open*open);
   ao*=ao;ao*=mix(.30,1.,smoothstep(0.,2.6,p.y))*mix(1.,.55,smoothstep(13.,22.,length(p.xz)));
-  c+=(alb+trans*.3)*sky*ao;
+  c+=(alb+trans*.3)*sky*ao*.72;
   vec3 H=normalize(uSunDir+V);
   float a2=rough*rough;a2*=a2;float nh=max(dot(N,H),0.);
   float D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.));
@@ -93,7 +104,8 @@ vec3 lit(vec3 alb,vec3 trans,vec3 N,vec3 V,vec3 p,float rough,float ao){
   float f2=.035+.22*pow(1.-max(dot(N,V),0.),5.);
   c+=f2*(1.-rough)*1.5*mix(vec3(.01,.03,.035),vec3(.36,.56,.58),smoothstep(-.1,.9,R.y))*ao;
   vec3 k=uCore.xyz-p;float kd=dot(k,k);
-  if(uCore.w>0.&&kd<170.)c+=(alb+trans*.5)*vec3(1.,.66,.34)*uCore.w*(.35+.65*max(dot(N,normalize(k)),0.))/(kd+1.)*ao*(.12+1.6*leak(-k))*(1.-kd/170.);
+  if(uCore.w>0.&&kd<170.)c+=(alb+trans*.5)*vec3(1.,.66,.34)*uCore.w*(.35+.65*max(dot(N,normalize(k)),0.))/(kd+1.)*ao*(.34*blades(-k)+1.6*leak(-k))*(1.-kd/170.);
+  if(uGate.w>.001){vec3 g=uGate.xyz-p;float gd=dot(g,g);c+=(alb+trans*.6)*uGateC*uGate.w*(.35+.65*max(dot(N,normalize(g)),0.))*ao*9./(gd+2.5);}
   return c;
 }
 `;
