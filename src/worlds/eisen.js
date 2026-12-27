@@ -139,22 +139,6 @@ rule r2 {
   { s 1.1 0.2 0.2 color orange } box
   grid
 }` },
-  // Moduli Creatures, 2010
-  { photo: '4477719118', src: `set seed 28
-50 * { x 1 rz 5 s 0.99 color red }
-  20 * { y 1 rz 3 hue 1 } d
-
-rule d md 30 {
-  { z 1 rx 5 } d
-  { s 0.01 1 1.2 sat 0.4 } box
-}
-rule d w 0.1 {
-  e
-}
-rule e md 5 {
-  { z 1 rx 5 } e
-  { s 0.01 1 1.2 sat 0.4 } box
-}` },
   // Pure Structure, 2009 (a smaller field than the picture's 5 by 25; one colour per ribbon instead of per plate)
   { photo: '3622560307', src: `#define shrink s 0.996
 

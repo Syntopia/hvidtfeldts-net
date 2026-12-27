@@ -5,7 +5,6 @@ export const PROJECTS = [
     chapters: [
       ['Viola Nouveau', '', '3571168238'],
       ['Nine Worthies', '', '3335648185'],
-      ['Moduli Creatures', '', '4477719118'],
       ['Pure Structure', '', '3622560307'],
       ['Derived Octopus', '', '3910636568'],
       ['Modulo Shrimp', '', '4445800633']], hint: 'Drag to turn. Click to grow again from a new seed.' },
